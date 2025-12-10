@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventEase - Event Planning Simplified</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Geist', sans-serif; background: #F4F5F4; color: #000; overflow-x: hidden; }
+    section { min-height: 100vh; padding: 60px 20px; display: flex; align-items: center; justify-content: center; flex-direction: column; scroll-snap-align: start; }
+    main { height: 100vh; overflow-y: scroll; scroll-snap-type: y mandatory; }
+    h1,h2,h3{text-align:center;}
+    .feature-card { background:#fff; padding:20px; border-radius:15px; width:100%; max-width:280px; text-align:center; box-shadow:0 5px 20px rgba(0,0,0,0.1); transition:0.3s; }
+    .feature-card:hover { transform:translateY(-10px); box-shadow:0 8px 24px rgba(239,111,19,0.25); }
+    .features-container { display:flex; gap:20px; margin-top:40px; flex-wrap:wrap; justify-content:center; }
+
+    /* Chat & Guest UI */
+    .chat-box, .guest-box { background:#fff; width:100%; max-width:320px; padding:20px; border-radius:15px; box-shadow:0 4px 18px rgba(0,0,0,0.1); min-height:300px; display:flex; flex-direction:column; overflow-y:auto; }
+    .chat-message { background: #FFE2CC; padding:12px; margin-bottom:10px; border-radius:12px; opacity:0; transform:translateY(20px); transition:0.6s; }
+    .chat-message.show { opacity:1; transform:translateY(0); }
+    .guest-item { padding:10px; margin-bottom:8px; border-radius:10px; background:#fff; box-shadow:0 2px 10px rgba(0,0,0,0.05); opacity:0; transform:translateY(20px); transition:0.6s; }
+    .guest-item.show { opacity:1; transform:translateY(0); }
+
+    .app-cta { display:flex; gap:20px; margin-top:30px; flex-wrap:wrap; justify-content:center; }
+    .app-cta img { width:140px; cursor:pointer; transition:0.3s; }
+    .app-cta img:hover { transform:scale(1.05); }
+
+    .fade-in { opacity:0; transform:translateY(20px); transition:1s; }
+    .fade-in.show { opacity:1; transform:translateY(0); }
+
+    @media (max-width:768px) { h1{font-size:32px!important;} h2{font-size:28px!important;} .features-container{flex-direction:column;gap:15px;} .chat-box,.guest-box{min-height:250px;} .app-cta img{width:120px;} }
+    @media (max-width:480px) { h1{font-size:26px!important;} h2{font-size:22px!important;} }
+  </style>
+</head>
+<body>
+
+<main>
+  <section>
+    <h1 class="fade-in" style="font-size:48px;font-weight:600;">Event Planning — Simplified.<br><span style="color:#EF6F13;">Meet EventEase</span></h1>
+    <p class="fade-in" style="margin-top:20px; max-width:600px; text-align:center; font-size:18px;">A platform that makes event planning smooth, collaborative, and stress-free.</p>
+    <div class="app-cta fade-in">
+      <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Download on Google Play"></a>
+      <a href="#"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on App Store"></a>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="fade-in" style="font-size:36px;font-weight:600;">Everything Your Event Needs</h2>
+    <div class="features-container fade-in">
+      <div class="feature-card">💬 <h3>Live Chat Rooms</h3><p>Plan with your team in realtime.</p></div>
+      <div class="feature-card">👥 <h3>Guest Manager</h3><p>Track RSVPs, seating, and more.</p></div>
+      <div class="feature-card">📅 <h3>Timeline Tools</h3><p>Stay ahead with reminders.</p></div>
+    </div>
+
+    <div style="display:flex; gap:20px; margin-top:40px; flex-wrap:wrap; justify-content:center;" class="fade-in">
+      <div class="chat-box" id="chat-box"><h3>Team Chat</h3></div>
+      <div class="guest-box" id="guest-box"><h3>Guest List</h3></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="fade-in" style="font-size:36px;font-weight:600;">Plan Better. Faster.</h2>
+    <p style="margin-top:20px; max-width:600px; text-align:center;" class="fade-in">Perfect for individuals and event teams.</p>
+  </section>
+</main>
+
+<script>
+  const faders = document.querySelectorAll('.fade-in');
+  const observer = new IntersectionObserver(entries => { entries.forEach(entry=>{ if(entry.isIntersecting) entry.target.classList.add('show'); }); });
+  faders.forEach(f=>observer.observe(f));
+
+  const chatBox = document.getElementById('chat-box');
+  const chatMessages = [
+    '<div class="chat-message"><strong>Amina:</strong> Venue confirmed!</div>',
+    '<div class="chat-message"><strong>Tunde:</strong> Need final guest list.</div>',
+    '<div class="chat-message"><strong>Zara:</strong> Caterer confirmed menu.</div>'
+  ];
+  chatMessages.forEach((msg,i)=>{ setTimeout(()=>{ chatBox.innerHTML += msg; chatBox.lastChild.classList.add('show'); chatBox.scrollTop = chatBox.scrollHeight; }, i*2000); });
+
+  const guestBox = document.getElementById('guest-box');
+  const guestList = [
+    '<div class="guest-item">Aisha Bello — Confirmed</div>',
+    '<div class="guest-item">Michael Okafor — Pending</div>',
+    '<div class="guest-item">Zara Mensah — Declined</div>'
+  ];
+  guestList.forEach((g,i)=>{ setTimeout(()=>{ guestBox.innerHTML += g; guestBox.lastChild.classList.add('show'); }, i*2000); });
+</script>
+
+</body>
+</html>
